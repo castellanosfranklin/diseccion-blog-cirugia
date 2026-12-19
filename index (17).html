@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Disección | Blog de Cirugía</title>
+<meta name="description" content="Explorando la práctica quirúrgica. Clases teóricas, talleres y rotación clínica de la cátedra de Cirugía.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PA">
+<meta property="og:title" content="Disección | Blog de Cirugía">
+<meta property="og:description" content="Explorando la práctica quirúrgica. Clases teóricas, talleres y rotación clínica de la cátedra de Cirugía.">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1K8064CJLjxyx233bQEpatdYHgtFvcZ5P&amp;sz=w1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Portafolio web académico de una rotación clínica de Cirugía. Seis pestañas: inicio, clases teóricas por semana, talleres, rotación clínica, trabajos y actividades extracurriculares. También conocido como vlog o portafolio médico.">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--sup:#F0F5FC;--txt:#0F172A;--azul:#0A2259;--cob:#1E56A0;--cel:#93D5F5;--grad:linear-gradient(135deg,#0A2259,#1E56A0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--azul);line-height:1.2}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.5rem;padding-bottom:.4rem;border-bottom:3px solid var(--cel);display:inline-block}
+h3{font-size:1.25rem;margin-bottom:.6rem}
+img,iframe{display:block;width:100%;border:0}
+header{position:fixed;top:0;left:0;right:0;height:64px;background:var(--azul);z-index:10;display:flex;align-items:center}
+nav{display:flex;gap:.25rem;margin:0 auto;max-width:100%;overflow-x:auto;padding:4px}
+nav a{white-space:nowrap;flex:none;color:#fff;text-decoration:none;padding:.5rem .8rem;border-bottom:3px solid transparent;font-size:.95rem}
+nav a:hover,nav a[aria-current]{border-color:var(--cel);color:var(--cel)}
+:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.vista{display:none;padding-top:64px}
+.vista.activa{display:block}
+.wrap{max-width:900px;margin:auto;padding:3rem 1.25rem;width:100%}
+/* PORTADA */
+.hero{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);background:var(--grad);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(10,34,89,.55)}
+.hero h1{position:relative;z-index:1;color:#fff;font-size:clamp(2.2rem,7vw,4.5rem);padding:1rem;max-width:16ch}
+/* Secciones de Inicio: una por pantalla */
+.paso{min-height:90vh;display:flex;align-items:center}
+.paso:nth-of-type(odd){background:var(--sup)}
+.js .rev{opacity:0}
+.js .rev.visto{animation:subir .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+@keyframes subir{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+details[open]>div{animation:abrir .4s ease both}
+details[open] .clase{animation:subir .5s ease both}
+details[open] .clase:nth-child(2){animation-delay:.1s}
+details[open] .clase:nth-child(3){animation-delay:.2s}
+details[open] .clase:nth-child(n+4){animation-delay:.3s}
+@keyframes abrir{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+.clase,.tarjeta,.btn{transition:transform .25s,box-shadow .25s,border-color .25s}
+.clase:hover,.tarjeta:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(10,34,89,.15)}
+.btn:hover{transform:translateY(-2px)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;align-items:center}
+.dos p+p{margin-top:.85rem}
+.paso .dos div p,#extracurriculares .tarjeta p:not(:first-of-type){text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.rejilla-videos{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media(max-width:640px){.rejilla-videos{grid-template-columns:1fr}}
+.foto,.marco{background:var(--sup);border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 2px 6px rgba(10,34,89,.08);transition:box-shadow .3s ease;overflow:hidden;position:relative;min-height:220px;display:grid;place-items:center}
+.foto:hover,.marco:hover{box-shadow:0 8px 22px rgba(10,34,89,.2)}
+.paso:nth-of-type(odd) .foto{background:#fff}
+.foto img,.marco img,.marco iframe{position:relative;height:100%;min-height:220px;object-fit:cover}
+.pdf iframe{min-height:520px}
+.marco{aspect-ratio:16/9;width:100%;min-width:0}
+.marco.video-adapt{aspect-ratio:9/16;max-width:340px;margin-inline:auto;min-height:0}
+.marco.video-adapt iframe{min-height:0;height:100%;width:100%;border:0}
+.marco:has(img){aspect-ratio:auto;min-height:0}
+.marco:has(img) img{height:auto;min-height:0;width:100%;object-fit:contain}
+.foto:not(.clase .foto):not(.coord-jefe .foto):not(.coord .foto):has(img){min-height:0}
+.foto:not(.clase .foto):not(.coord-jefe .foto):not(.coord .foto):has(img) img{height:auto;min-height:0;width:100%;object-fit:contain}
+.pdf{aspect-ratio:auto}
+.tarjeta{background:var(--sup);border:1px solid var(--cel);border-radius:8px;padding:1.25rem}
+.paso .tarjeta{background:#fff}
+.tarjeta .foto,.tarjeta .marco{background:#fff;margin-bottom:.8rem}
+.bloque{margin-bottom:1.5rem}
+.bloque>*+*{margin-top:.8rem}
+.btn{display:inline-block;background:var(--grad);color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:6px;border:2px solid transparent}
+.btn:hover{border-color:var(--cel)}
+details{border:1px solid var(--cel);border-radius:8px;margin-bottom:.75rem}
+summary{cursor:pointer;padding:1rem 1.25rem;font:700 1.15rem Georgia,serif;color:var(--azul);background:var(--sup)}
+details>div{padding:1.25rem}
+details>div>*+*{margin-top:.8rem}
+details>div.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
+details>div.clases>*+*{margin-top:0}
+.clase{display:block;text-decoration:none;color:var(--azul);font-weight:600;font-size:.9rem;border:2px solid transparent;border-radius:8px;padding:4px}
+.clase:hover{border-color:var(--cel)}
+.clase .foto{min-height:0;aspect-ratio:4/3;margin-bottom:.4rem;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 2px 6px rgba(10,34,89,.08);transition:box-shadow .3s ease}
+.clase:hover .foto{box-shadow:0 8px 22px rgba(10,34,89,.2)}
+.clase .foto img{position:absolute;inset:0;min-height:0;object-fit:cover;object-position:top}
+main{overflow-x:clip}
+.vista.activa{animation:entrar .55s ease both;--desde:40px}
+.vista.activa.atras{--desde:-40px}
+@keyframes entrar{from{opacity:0;translate:var(--desde) 0}to{opacity:1;translate:0 0}}
+.hero{align-items:end}
+.hero>img{object-position:52% center}
+.hero::after{background:linear-gradient(to top,rgba(10,34,89,.9),rgba(10,34,89,.15) 45%,transparent)}
+.hero h1{margin-bottom:6vh;text-shadow:0 2px 12px #000}
+.docente{display:block;font:italic 400 .82rem/1.4 Georgia,serif;color:#475569;margin-top:.2rem}
+.canva{position:relative;width:100%;height:0;overflow:hidden;background:var(--sup);border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 2px 6px rgba(10,34,89,.08);transition:box-shadow .3s ease;will-change:transform}
+.canva:hover{box-shadow:0 8px 22px rgba(10,34,89,.2)}
+.canva iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.canva-vert{max-width:480px;margin-left:auto;margin-right:auto;text-align:center}
+.sobre{display:block;min-height:0;max-width:460px;width:100%;justify-self:center}
+.sobre img{height:auto;min-height:0;width:100%;object-fit:contain}
+/* Coordinadores: 1 catedrático centrado y más grande + 6 asistentes en 2 filas de 3 */
+.coord-jefe{max-width:310px;margin:0 auto 2rem auto;text-align:center}
+.coord{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:820px;margin:0 auto;text-align:center}
+.coord-jefe .foto,.coord .foto{aspect-ratio:3/4;min-height:0;width:100%}
+.coord-jefe .foto img,.coord .foto img,.coord .foto svg{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:top}
+.coord-jefe h3{font-size:1.2rem;margin-bottom:.3rem}
+.coord h3{font-size:1.05rem;margin-bottom:.3rem}
+.cargo{font-size:.9rem;line-height:1.4}
+@media(max-width:600px){.coord{grid-template-columns:repeat(2,1fr);gap:1rem}.coord-jefe{max-width:260px}}
+/* Lightbox para ampliar imagen de Caso clínico */
+.ampliable{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(10,34,89,.92);display:none;align-items:center;justify-content:center;padding:1.25rem;z-index:100;cursor:zoom-out}
+.lightbox.abierto{display:flex}
+.lightbox img{max-width:95vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.lightbox-cerrar{position:fixed;top:1rem;right:1rem;background:#fff;color:var(--azul);border:0;border-radius:50%;width:40px;height:40px;font-size:1.4rem;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* Carga: onda mientras cargan las imágenes y los iframes; recuadro limpio y vacío si no hay archivo */
+.cargando{background:linear-gradient(100deg,#E3ECF8 30%,#F8FBFF 50%,#E3ECF8 70%) 0 0/200% 100%!important;animation:onda 1.5s linear infinite}
+.hero.cargando{background:linear-gradient(100deg,#0A2259 30%,#1E56A0 50%,#0A2259 70%) 0 0/200% 100%!important}
+@keyframes onda{from{background-position:200% 0}to{background-position:-200% 0}}
+.vacio img,.vacio iframe{visibility:hidden}
+.marco.vacio[data-ph]{min-height:160px}
+.marco.vacio[data-ph]::before{content:attr(data-ph);position:absolute;padding:1rem;text-align:center;font-size:.85rem;color:var(--cob)}
+footer{background:var(--azul);color:#fff;text-align:center;padding:1.5rem 1rem;font-size:.9rem}
+footer blockquote{font:italic 1rem/1.6 Georgia,serif;color:var(--cel);max-width:620px;margin:0 auto}
+footer cite{display:block;margin-top:.4rem;font-size:.85rem;color:#fff}
+.contacto{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:1rem 0}
+.contacto a{color:#fff;text-decoration:none;padding:10px;display:flex;align-items:center;gap:.5rem;transition:color .2s,transform .2s}
+.contacto a:hover{color:var(--cel);transform:translateY(-2px)}
+.contacto svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@media(max-width:600px){.contacto{flex-direction:column;align-items:center;gap:.25rem}}
+@media(max-width:860px){
+ nav a{font-size:.85rem;padding:.5rem .6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vista.activa,.cargando{animation:none}.js .rev,.js .rev.visto,details[open]>div,details[open] .clase{opacity:1;animation:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500&family=Cormorant+Upright:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#teoricas">Clases teóricas</a>
+  <a href="#talleres">Talleres</a>
+  <a href="#rotacion">Rotación clínica</a>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#extracurriculares">Extracurriculares</a>
+ </nav>
+</header>
+<main>
+
+<!-- ================= INICIO ================= -->
+<div class="vista" id="inicio">
+ <section class="hero">
+  <img src="https://drive.google.com/thumbnail?id=1K8064CJLjxyx233bQEpatdYHgtFvcZ5P&sz=w1600" alt="Cirugía en quirófano" fetchpriority="high">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 2; width: 100%; margin: 0 auto;">
+    <p style="font-family: 'Noto Sans', sans-serif; font-size: clamp(0.7rem, 1.5vw, 0.85rem); letter-spacing: 0.25em; text-transform: uppercase; color: #93D5F5; margin: 0 0 0.6rem 0; font-weight: 500; text-align: center;">BLOG DE <span style="letter-spacing: 0.25em;">CIRUGÍ</span><span style="letter-spacing: 0;">A</span></p>
+    <h1 style="font-family: 'Georgia', serif; font-size: clamp(1.8rem, 5vw, 3.8rem); letter-spacing: clamp(0.2em, 2.5vw, 0.6em); text-transform: uppercase; white-space: nowrap; margin: 0 auto; text-align: center;">DISECCIÓ<span style="letter-spacing: 0;">N</span></h1>
+    <p style="font-family: 'Cormorant Upright', serif; font-size: clamp(1.2rem, 2.8vw, 1.75rem); color: #FFFFFF; margin: 0.6rem 0 0 0; font-weight: 500; letter-spacing: 0.04em; text-align: center;">Explorando la práctica quirúrgica</p>
+  </div>
+ </section>
+
+ <section class="paso"><div class="wrap">
+  <h2>Sobre mí</h2>
+  <div class="dos">
+   <div class="foto sobre"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1N_k4T5I7-RU0ClLUF9hCp1hkJpoiSYte&sz=w1200" alt="Foto de Franklin"></div>
+   <div>
+    <p>¡Hola! Soy Franklin Castellanos, estudiante de décimo semestre de la carrera de Medicina de la Universidad de Panamá.</p>
+    <p>Mi paso por la cátedra de Cirugía ha representado una oportunidad para explorar una amplia rama de la medicina y conocer todo lo que implica. Más allá del conocimiento anatómico y las habilidades técnicas, pude apreciar la importancia de abordar al paciente de manera integral, del trabajo multidisciplinario y en equipo, así como de la continuidad de la atención, desde la evaluación prequirúrgica hasta su recuperación.</p>
+    <p>Disección nace con el propósito de documentar este recorrido de veinte semanas: las clases teóricas, los talleres prácticos, las evaluaciones, los trabajos académicos y las experiencias vividas durante la rotación hospitalaria, con el fin de conservarlo como parte de mi formación y compartirlo con quienes deseen conocerlo.</p>
+    <p>Esta experiencia me deja mucho más que conocimientos y habilidades clínicas. También valoro las vivencias que contribuyeron a mi crecimiento personal durante este semestre.</p>
+    <p>¡Te invito a recorrer Disección y acompañarme en el aprendizaje de la cirugía!</p>
+   </div>
+  </div>
+ </div></section>
+
+ <section class="paso"><div class="wrap">
+  <h2>Coordinadores de la cátedra</h2>
+  <!-- Catedrático centrado y más grande -->
+  <div class="coord-jefe">
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1qqptqbH0-ofww6C281ugKYnJ5WvxMTyG&sz=w1200" alt="Dr. Gerardo Victoria"></div><h3>Dr. Gerardo Victoria</h3><p class="cargo">Catedrático de cirugía general</p><p class="docente">Cirujano cardiovascular</p></article>
+  </div>
+  <!-- 6 asistentes en cuadrícula simétrica de 2 filas x 3 columnas, orden alfabético por apellido -->
+  <div class="coord">
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=16DZ6FN1bT8dz8BOrmPkYSJqYWoYKYHEn&sz=w1200" alt="Dr. Ricardo Gollini"></div><h3>Dr. Ricardo Gollini</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1nE3MAA-Zkl4n6Z9kbxhKGVLUg06gy1yJ&sz=w1200" alt="Dr. Pave Mislov"></div><h3>Dr. Pave Mislov</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1VZb-Tbl1wq5rJb6OoE35Yj_Vga4267Wc&sz=w1200" alt="Dr. Adrián Rujano"></div><h3>Dr. Adrián Rujano</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=125EbcLdRSiNAI_vaNbOotgxYZVAfiy9t&sz=w1200" alt="Dr. Enrique Victoria"></div><h3>Dr. Enrique Victoria</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1rbNCxLCWCItXt94M4mIxvAQrDcXoUENH&sz=w1200" alt="Dra. Theris Yancic"></div><h3>Dra. Theris Yancic</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+   <article class="tarjeta"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=13d984nnb7Oh9yeP5KPfSd8_9yRpNYXvg&sz=w1200" alt="Dr. Giacomo Zilipo"></div><h3>Dr. Giacomo Zilipo</h3><p class="cargo">Asistente de la cátedra de cirugía</p></article>
+  </div>
+ </div></section>
+
+ <section class="paso"><div class="wrap">
+  <h2>Centro de rotación</h2>
+  <div class="dos">
+   <div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1eM4Gsc_yvz5xU5R8DLAmp6lSjm6xgq6L&sz=w1200" alt="Hospital Irma De Lourdes Tzanetatos"></div>
+   <div><h3>Hospital Irma De Lourdes Tzanetatos</h3><p>Carretera Panamericana, 24 de Diciembre, Ciudad de Panamá.</p></div>
+  </div>
+ </div></section>
+
+ <section class="paso"><div class="wrap">
+  <h2>Mi preceptora</h2>
+  <div class="dos">
+   <div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1Nji1mblZ78rliQ4aCR8tIMBqtij9aKpz&sz=w1200" alt="Dra. Ana Flamarique"></div>
+   <div><h3>Dra. Ana Flamarique</h3><p>Especialista en cirugía general.</p></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- ================= CLASES TEÓRICAS ================= -->
+<div class="vista" id="teoricas">
+ <div class="wrap">
+  <h2>Clases teóricas</h2>
+  <details><summary>Semana 1</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1IUpHFF12F7ZRvzcMZBIHB0Riyuzn64ZJ/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1IUpHFF12F7ZRvzcMZBIHB0Riyuzn64ZJ&sz=w600" alt=""></div><span>Complicaciones y pausa quirúrgica</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1JhCsfxQ4-LIoJ3aSS9tcaAah33k0NppA/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1JhCsfxQ4-LIoJ3aSS9tcaAah33k0NppA&sz=w600" alt=""></div><span>ERAS y nutrición en cirugía</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/14uit__tW3URQDf-3qiqp_bvsyxOwNTSV/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=14uit__tW3URQDf-3qiqp_bvsyxOwNTSV&sz=w600" alt=""></div><span>Cicatrización de las heridas</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1TWLU1hHuxHSKx5hJ8tXT-O2Bhljl7X9W/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1TWLU1hHuxHSKx5hJ8tXT-O2Bhljl7X9W&sz=w600" alt=""></div><span>Infecciones en cirugía</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/10xTDvHT5_fyJzWlMIydaR_BHs89778mO/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=10xTDvHT5_fyJzWlMIydaR_BHs89778mO&sz=w600" alt=""></div><span>Líquidos y electrolitos</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1jB44zVrNfmQ4ebikMoayBZ2z_3oWD4XA/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1jB44zVrNfmQ4ebikMoayBZ2z_3oWD4XA&sz=w600" alt=""></div><span>Trauma: mecanismo y respuesta metabólica</span><span class="docente">Dr. Néstor Vega</span></a>
+  </div></details>
+  <details><summary>Semana 2</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1svWMhCfWWUWFB_B5tEZJgenAtlGxAbPa/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1svWMhCfWWUWFB_B5tEZJgenAtlGxAbPa&sz=w600" alt=""></div><span>Cirugía menor y ambulatoria</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/136lap_nD8qL7vBdvgzVN-PsPTBX0maQF/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=136lap_nD8qL7vBdvgzVN-PsPTBX0maQF&sz=w600" alt=""></div><span>Asepsia y antisepsia</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1UhmC9TmyIk0eu8yFoFxlX0sFzOUZ0ZJt/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1UhmC9TmyIk0eu8yFoFxlX0sFzOUZ0ZJt&sz=w600" alt=""></div><span>Trauma abdominal</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1SWIeS2WO75O63-b4L-nqzMniWx2zYXyP/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1SWIeS2WO75O63-b4L-nqzMniWx2zYXyP&sz=w600" alt=""></div><span>Trauma de cráneo, pelvis y extremidades</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1faF68RGopB9OHwxNd5Ogi-jswl7WWtic/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1faF68RGopB9OHwxNd5Ogi-jswl7WWtic&sz=w600" alt=""></div><span>Cáncer de estómago</span><span class="docente">Dra. Stephany Torres</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1m52w_L0dZoP32J2xK3uYfy5dcFahcQL5/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1m52w_L0dZoP32J2xK3uYfy5dcFahcQL5&sz=w600" alt=""></div><span>Tumores de intestino delgado</span><span class="docente">Dra. Stephany Torres</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1GpScrrS-i31wBMiYdIEUoUueKlYHaTLd/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1GpScrrS-i31wBMiYdIEUoUueKlYHaTLd&sz=w600" alt=""></div><span>Heridas quirúrgicas y pie diabético</span><span class="docente">Dr. Enrique Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1fzXFSzPyut-5X-8O5rl8rtslZn9XaeUt/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1fzXFSzPyut-5X-8O5rl8rtslZn9XaeUt&sz=w600" alt=""></div><span>Trauma torácico</span><span class="docente">Dr. Gerardo Victoria</span></a>
+  </div></details>
+  <details><summary>Semana 3</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1rEEuIAFKZwdUvgUXRa33UWMj_cnYCXRq/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1rEEuIAFKZwdUvgUXRa33UWMj_cnYCXRq&sz=w600" alt=""></div><span>Enfermedad de vías biliares</span><span class="docente">Dr. Inti Pérez</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1o--z0Je5NJVT4FtZcr9f3Wg6pISGCkHe/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1o--z0Je5NJVT4FtZcr9f3Wg6pISGCkHe&sz=w600" alt=""></div><span>Respuesta sistémica a la lesión y apoyo metabólico</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1FzAjx2PHrzEV8VJPaYio57Xd-Ie8yQGu/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1FzAjx2PHrzEV8VJPaYio57Xd-Ie8yQGu&sz=w600" alt=""></div><span>Cuidados intensivos quirúrgicos</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1RodlFIQl9IspIXqaP01fKKZtzEAOqydd/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1RodlFIQl9IspIXqaP01fKKZtzEAOqydd&sz=w600" alt=""></div><span>Shock y reanimación en trauma</span><span class="docente">Dr. Néstor Vega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1WAkIu_dyDUXsq_1Nir6oQqgo8df8N5eY/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1WAkIu_dyDUXsq_1Nir6oQqgo8df8N5eY&sz=w600" alt=""></div><span>Enfermedad úlcero-péptica y tumores benignos de estómago</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1cHQoxnNLGSgoILDLg2aZUprK07cPsZ9B/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1cHQoxnNLGSgoILDLg2aZUprK07cPsZ9B&sz=w600" alt=""></div><span>Sangrado digestivo alto y bajo</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1fWUkvH5r0z2PZ6ZyTh2rMrymjLL758J4/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1fWUkvH5r0z2PZ6ZyTh2rMrymjLL758J4&sz=w600" alt=""></div><span>Apendicitis aguda</span><span class="docente">Dr. James Lindsay</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1CquL5Yvzhbup2AZcCP1DNHTNEeXsnhsn/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1CquL5Yvzhbup2AZcCP1DNHTNEeXsnhsn&sz=w600" alt=""></div><span>Tumor carcinoide</span><span class="docente">Dr. James Lindsay</span></a>
+  </div></details>
+  <details><summary>Semana 4</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1NbBi30tmIx3yetNJjzblLi9pORucW_3k/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1NbBi30tmIx3yetNJjzblLi9pORucW_3k&sz=w600" alt=""></div><span>Cirugía torácica</span><span class="docente">Dr. Ricardo Jaramillo</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1zcru0utuiXehtzKJtDSs7Ie_Gk6C9MpS/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1zcru0utuiXehtzKJtDSs7Ie_Gk6C9MpS&sz=w600" alt=""></div><span>Pleura, pulmón y mediastino</span><span class="docente">Dr. Ricardo Jaramillo</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1dtqixtkmLv8v30bno5Y6EFNCocP7NCUB/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1dtqixtkmLv8v30bno5Y6EFNCocP7NCUB&sz=w600" alt=""></div><span>Cirugía vascular y enfermedades arteriales</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1BdvOo3HsQOcSJjGjtkPfI5fUZeR6CCO1/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1BdvOo3HsQOcSJjGjtkPfI5fUZeR6CCO1&sz=w600" alt=""></div><span>Hernias de la pared abdominal</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1-Tskr4ZUZWKJ2a0EwOb-H93cbbB5eDSC/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1-Tskr4ZUZWKJ2a0EwOb-H93cbbB5eDSC&sz=w600" alt=""></div><span>Enfermedad diverticular y vólvulos</span><span class="docente">Dr. Edgardo Arcia</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1_Iyytqx82vAKbOGwm4UpJNGQztLaF7-8/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1_Iyytqx82vAKbOGwm4UpJNGQztLaF7-8&sz=w600" alt=""></div><span>Enfermedad inflamatoria intestinal (Crohn y colitis ulcerativa)</span><span class="docente">Dr. Edgardo Arcia</span></a>
+  </div></details>
+  <details><summary>Semana 5</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1GEY4BsHAE210zJJE_Me48MEgTLYY-qhD/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1GEY4BsHAE210zJJE_Me48MEgTLYY-qhD&sz=w600" alt=""></div><span>Abdomen agudo</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/175POxdnGPJYg2g05cSe9qQ7vIe8iU6LZ/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=175POxdnGPJYg2g05cSe9qQ7vIe8iU6LZ&sz=w600" alt=""></div><span>Imagenología en cirugía</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1T91bkVo53_KpWcFAqYH0tE5tL4DY2AS0/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1T91bkVo53_KpWcFAqYH0tE5tL4DY2AS0&sz=w600" alt=""></div><span>Hernias, ostomías y drenajes</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1PNsWVxhQgUD-xJXjaXyxOtpvTno82jds/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1PNsWVxhQgUD-xJXjaXyxOtpvTno82jds&sz=w600" alt=""></div><span>Ética en cirugía</span><span class="docente">Dr. Gerardo Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1DIW_hb51lD4cWvC1HBqFdF9oj9qdq0kA/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1DIW_hb51lD4cWvC1HBqFdF9oj9qdq0kA&sz=w600" alt=""></div><span>Obstrucción intestinal</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1Y5prNVgr8Cz4eE1q3iz2MZ_jqSbdPA5H/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1Y5prNVgr8Cz4eE1q3iz2MZ_jqSbdPA5H&sz=w600" alt=""></div><span>Problemas médicos en el paciente quirúrgico</span><span class="docente">Dra. Debbie Wong</span></a>
+  </div></details>
+  <details><summary>Semana 6</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/121TfycekwKnUXh0gPR3ChZoIzdrDUcD-/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=121TfycekwKnUXh0gPR3ChZoIzdrDUcD-&sz=w600" alt=""></div><span>Pancreatitis aguda y crónica</span><span class="docente">Dr. Moisés Cukier</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1cEVej_j1YXp0IRQA7cCZ3roS--nk9wiI/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1cEVej_j1YXp0IRQA7cCZ3roS--nk9wiI&sz=w600" alt=""></div><span>Neoplasias del páncreas</span><span class="docente">Dr. Moisés Cukier</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1PcnVUnNmtlWcQxmX02VYK__HFbu8ViSc/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1PcnVUnNmtlWcQxmX02VYK__HFbu8ViSc&sz=w600" alt=""></div><span>Lesiones benignas de la mama</span><span class="docente">Dr. Pablo Duran</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1FA2AcalAOV2_SZYg7X4FsR8HITMepH3y/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1FA2AcalAOV2_SZYg7X4FsR8HITMepH3y&sz=w600" alt=""></div><span>Tumores malignos de mama</span><span class="docente">Dr. Pablo Duran</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1MLFIo6rWRXQO4__g8ITHG-CwH-6N54yQ/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1MLFIo6rWRXQO4__g8ITHG-CwH-6N54yQ&sz=w600" alt=""></div><span>Lesiones de la piel y melanoma</span><span class="docente">Dr. Pablo Duran</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1TiqFMvG-HrTuW5D3glknp9s65zptqcSg/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1TiqFMvG-HrTuW5D3glknp9s65zptqcSg&sz=w600" alt=""></div><span>Enfermedades benignas y tumores del hígado</span><span class="docente">Dra. Lizka Richards</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1j-igjv-f99KxlnvntKFN_fO2LCiUJGqn/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1j-igjv-f99KxlnvntKFN_fO2LCiUJGqn&sz=w600" alt=""></div><span>Hipertensión portal, bazo y trasplantes</span><span class="docente">Dra. Lizka Richards</span></a>
+  </div></details>
+  <details><summary>Semana 7</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/14sWKfmIFrzSqSIJObOIt9jJVJvTR-jL2/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=14sWKfmIFrzSqSIJObOIt9jJVJvTR-jL2&sz=w600" alt=""></div><span>Enfermedad del ano y recto</span><span class="docente">Dr. Edgardo Arcia</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1qr-hyPw8UbAm7nCtNoHKHI9KuPvc3X3b/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1qr-hyPw8UbAm7nCtNoHKHI9KuPvc3X3b&sz=w600" alt=""></div><span>Tumores de cabeza, cuello y esófago</span><span class="docente">Dr. Pablo Duran</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/12DBslzFKLNPnJGlLz--BmRXSu9eVBq5o/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=12DBslzFKLNPnJGlLz--BmRXSu9eVBq5o&sz=w600" alt=""></div><span>Cirugía bariátrica y metabólica</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1IdiwvZlsMQLQMToia-21JK0H4R9-9e4H/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1IdiwvZlsMQLQMToia-21JK0H4R9-9e4H&sz=w600" alt=""></div><span>Secuelas de la cirugía gastroduodenal</span><span class="docente">Dra. Debbie Wong</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1REu7B5aiIjMxU8YMsvpiaR-k0AWmWG0s/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1REu7B5aiIjMxU8YMsvpiaR-k0AWmWG0s&sz=w600" alt=""></div><span>Enfermedades quirúrgicas pediátricas</span><span class="docente">Dr. Ramon Policart</span></a>
+  </div></details>
+  <details><summary>Semana 8</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/1DPVPj5wE4FlAXmiQnHlX0m4Uxp21FPtW/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1DPVPj5wE4FlAXmiQnHlX0m4Uxp21FPtW&sz=w600" alt=""></div><span>Anestesia práctica</span><span class="docente">Dr. Gustavo Ramboa</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1-PAxu9u7MDcP3LbTQtDsr4Vtc2q4V9_h/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1-PAxu9u7MDcP3LbTQtDsr4Vtc2q4V9_h&sz=w600" alt=""></div><span>Enfermedades benignas y trastornos motores del esófago</span><span class="docente">Dra. Hebe Aviles</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1Z9W8xlKVT8QjZpjBHQ6UAc_7h4TI6V-_/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1Z9W8xlKVT8QjZpjBHQ6UAc_7h4TI6V-_&sz=w600" alt=""></div><span>Hernia de hiato y reflujo gastroesofágico</span><span class="docente">Dra. Hebe Aviles</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1gHpxHA_PsLjWEW4VkoEzPKrXENBU0RKu/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1gHpxHA_PsLjWEW4VkoEzPKrXENBU0RKu&sz=w600" alt=""></div><span>Endocrinología quirúrgica (tiroides, paratiroides y suprarrenales)</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1TIyAMKaPCgM6g8HH1E1sgmN7nZP7Ckvf/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1TIyAMKaPCgM6g8HH1E1sgmN7nZP7Ckvf&sz=w600" alt=""></div><span>Ofidismo y mordedura humana</span><span class="docente">Dr. Alfredo Matos</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1ykEulQ_53NxnqXigm7_8z_cMg8NEF5z1/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1ykEulQ_53NxnqXigm7_8z_cMg8NEF5z1&sz=w600" alt=""></div><span>Cirugía plástica y reconstructiva</span><span class="docente">Dr. José Agustín Espino</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1F7EII_fKiUSkT24H1Jw_lj1TU3uX5Mp0/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1F7EII_fKiUSkT24H1Jw_lj1TU3uX5Mp0&sz=w600" alt=""></div><span>Cirugía basada en evidencia e investigación en cirugía</span><span class="docente">Dr. Moises Cukier</span></a>
+  </div></details>
+  <details><summary>Clases especiales</summary><div class="clases">
+   <a class="clase" href="https://drive.google.com/file/d/16ZJNjCvQkfGveibZ7uF-OjhdLUR5txU3/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=16ZJNjCvQkfGveibZ7uF-OjhdLUR5txU3&sz=w600" alt=""></div><span>Síndrome aórtico agudo</span><span class="docente">Dr. Ubaldo Rivas</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1q0mPUysXoffv9UY2aaQwsRdreiyKSK50/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1q0mPUysXoffv9UY2aaQwsRdreiyKSK50&sz=w600" alt=""></div><span>Manejo intensivo del paciente politraumatizado</span><span class="docente">Dr. Mon</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1_KtTlJk2c9KeZPU-FQzGtSHBMobXNZ_O/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1_KtTlJk2c9KeZPU-FQzGtSHBMobXNZ_O&sz=w600" alt=""></div><span>Accesos vasculares</span><span class="docente">Dr. Adrian Rujano</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1uBzwL4lg2Abp5Ja366MmxRJnPbfA3QAV/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1uBzwL4lg2Abp5Ja366MmxRJnPbfA3QAV&sz=w600" alt=""></div><span>Cirugía cardiovascular pediátrica</span><span class="docente">Dr. Carlos Alba</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1fl1gOXVGnNB-gZ1NjNFw1KJ0G35brjhi/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1fl1gOXVGnNB-gZ1NjNFw1KJ0G35brjhi&sz=w600" alt=""></div><span>Avances en cirugía cardiovascular</span><span class="docente">Dr. Roger Carrillo</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/169hrBJICd8EGpH9ZkXin_bF7Zwd_qT2H/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=169hrBJICd8EGpH9ZkXin_bF7Zwd_qT2H&sz=w600" alt=""></div><span>Psicología para cirujanos</span><span class="docente">Mgtr. Luis Victoria</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1uzogxSwWR_iIoFqn7_aHSX4Bl5EmEkHP/view?usp=drive_link" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1uzogxSwWR_iIoFqn7_aHSX4Bl5EmEkHP&sz=w600" alt=""></div><span>Cirugía robótica</span><span class="docente">Dr. Barba</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1ZqKdOCL0M65G70bQMtWC_G2WOadHaVn3/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1ZqKdOCL0M65G70bQMtWC_G2WOadHaVn3&sz=w600" alt=""></div><span>Cirugía oncológica</span><span class="docente">Dr. José Manuel Fábrega</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1i1D5Lx5QbTxPcYwOU9S2vf1carwWtHHC/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1i1D5Lx5QbTxPcYwOU9S2vf1carwWtHHC&sz=w600" alt=""></div><span>Cirugía endovascular</span><span class="docente">Dr. Antezana</span></a>
+   <a class="clase" href="https://drive.google.com/file/d/1O3yZjmBuIIK4Aqj3pOsDdLZS6p0Z3HGo/view?usp=drivesdk" target="_blank" rel="noopener"><div class="foto"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1O3yZjmBuIIK4Aqj3pOsDdLZS6p0Z3HGo&sz=w600" alt=""></div><span>Evaluación cardiovascular preoperatoria</span><span class="docente">Dr. Cerrud</span></a>
+  </div></details>
+ </div>
+</div>
+
+<!-- ================= TALLERES ================= -->
+<div class="vista" id="talleres">
+ <div class="wrap">
+  <h2>Talleres</h2>
+  <!-- 1. Trauma torácico -->
+  <details><summary>Trauma torácico</summary><div><div class="rejilla"><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1wkVtrqhlOtio2LNLcuq757-Qf9y_8FOi&sz=w1200" alt="Trauma torácico 1"></div><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1vSAL9xWclcb8qamNRSCsJA5NKO3ql10L&sz=w1200" alt="Trauma torácico 2"></div></div><a class="btn" href="https://drive.google.com/file/d/1pYUBi7XKhz7pVla8xFPcflLJPXyQUejk/view?usp=sharing" target="_blank" rel="noopener">Leer resumen</a></div></details>
+  <!-- 2. Abdomen agudo -->
+  <details><summary>Abdomen agudo</summary><div><div class="rejilla"><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1kdDrYhOZmzCuFhuWQf9DcjD_K3shVkib&sz=w1200" alt="Abdomen agudo 1"></div><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1u2Aw8o-4mUGah9I-eUwoTCbb5PVPQgI0&sz=w1200" alt="Abdomen agudo 2"></div></div><a class="btn" href="https://drive.google.com/file/d/1SvVx8XjIGaNwSGaQpO2ngKpx5dQGAkOE/view?usp=drive_link" target="_blank" rel="noopener">Leer resumen</a></div></details>
+  <!-- 3. Suturas quirúrgicas -->
+  <details><summary>Suturas quirúrgicas</summary><div><div class="rejilla"><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1eR9phFJg0ITX4pbLXwVUzIJY4SsBv-Q_&sz=w1200" alt="Suturas quirúrgicas 1"></div><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1Z-sGfwGpo1GJta7DlBTacZMJju8w6TKG&sz=w1200" alt="Suturas quirúrgicas 2"></div></div><a class="btn" href="https://drive.google.com/file/d/1lZDeqWJOPvFQJ6b8sNugG1O-OuAFAiRC/view?usp=drive_link" target="_blank" rel="noopener">Leer resumen</a></div></details>
+  <!-- 4. RCP y BLS (4.1 es video corto embebido de Drive) -->
+  <details><summary>RCP y BLS</summary><div><div class="rejilla"><div class="marco"><iframe loading="lazy" src="https://drive.google.com/file/d/1JFauPQpHkSamSuEb6JqFnGJucVEegum3/preview" title="RCP y BLS video" allow="autoplay; fullscreen" allowfullscreen></iframe></div><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1cvXxMTmEZOTBDvHF5bSck5WZfY7w-6oM&sz=w1200" alt="RCP y BLS 2"></div></div><a class="btn" href="https://drive.google.com/file/d/1hY9cgfpruS0zy6UcAavZyYYup0DfmNep/view?usp=drive_link" target="_blank" rel="noopener">Leer resumen</a></div></details>
+  <!-- 5. USG -->
+  <details><summary>USG</summary><div><div class="rejilla"><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1lpNFu_gvRvEY21TO2gDv-ZzUuNG1OHHq&sz=w1200" alt="USG 1"></div><div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1B9WZYClT7x2eq4E_0ZD33i27JyR8p9HJ&sz=w1200" alt="USG 2"></div></div><a class="btn" href="https://drive.google.com/file/d/1Q9FtoJQpvqHXp1fPSxMa6PPLyG6D2s6B/view?usp=drive_link" target="_blank" rel="noopener">Leer resumen</a></div></details>
+  <!-- 6. Imagenología para cirugía (video de YouTube silenciado por defecto) -->
+  <details><summary>Imagenología para cirugía</summary><div><div class="marco"><iframe loading="lazy" src="https://www.youtube.com/embed/-fL_UgS85M0?si=cABelHR7HZ4AnvE7&mute=1&rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="btn" href="https://drive.google.com/file/d/1pw8Mqrj2GAAkb9JdjDCC9k496RWFlFOt/view?usp=drive_link" target="_blank" rel="noopener">Leer resumen</a></div></details>
+ </div>
+</div>
+
+<!-- ================= ROTACIÓN CLÍNICA ================= -->
+<div class="vista" id="rotacion">
+ <div class="wrap">
+  <h2>Rotación clínica</h2>
+  <article class="bloque"><h3>Bitácora individual</h3>
+   <div class="canva" style="padding-top:56.2500%"><iframe loading="lazy" src="https://www.canva.com/design/DAHdvdGkRw0/qv0GZ948Q-uRw1ASaBZQUQ/view?embed" title="Bitácora individual" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+  </article>
+  <article class="bloque canva-vert"><h3>Bitácora grupal</h3>
+   <div class="canva" style="padding-top:129.4118%"><iframe loading="lazy" src="https://www.canva.com/design/DAHdvRvaCW8/OWjavdWv_LhHjDLSERqE9Q/view?embed" title="Bitácora grupal" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+  </article>
+  <article class="bloque"><h3>Collage grupal</h3>
+   <div class="canva" style="padding-top:56.2500%"><iframe loading="lazy" src="https://www.canva.com/design/DAHdwhtQdvs/jeU0kJZzoCtbeb2M-u-wXw/view?embed" title="Collage grupal" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+  </article>
+  <article class="bloque"><h3>Presentación: "Espectro clínico y manejo quirúrgico de la enfermedad litiásica biliar"</h3>
+   <div class="canva" style="padding-top:56.2500%"><iframe loading="lazy" src="https://www.canva.com/design/DAHYnOYUmHA/ioWOcz5HkyI28bz0aBly1g/view?embed" title="Enfermedad litiásica biliar" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+  </article>
+  <article class="bloque"><h3>Videos de técnicas asépticas</h3>
+   <div class="rejilla-videos">
+    <div class="tarjeta"><h3>Lavado de manos quirúrgico</h3><div class="marco video-adapt"><iframe loading="lazy" src="https://drive.google.com/file/d/1RUGpDY0N3M3f8swT1P_LawTvacQGuQ1V/preview" title="Lavado de manos quirúrgico" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
+    <div class="tarjeta"><h3>Enguantado estéril con técnica abierta</h3><div class="marco video-adapt"><iframe loading="lazy" src="https://drive.google.com/file/d/16YmAGQzZgYXrYGfQVk5Y6O3WXaJTE2bT/preview" title="Enguantado estéril con técnica abierta" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
+    <div class="tarjeta"><h3>Enguantado estéril con técnica cerrada</h3><div class="marco video-adapt"><iframe loading="lazy" src="https://drive.google.com/file/d/1yPHfAcqISSzEmSn90-kb_dM_uglfSS4e/preview" title="Enguantado estéril con técnica cerrada" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
+    <div class="tarjeta"><h3>Enguantado estéril con técnica asistida</h3><div class="marco video-adapt"><iframe loading="lazy" src="https://drive.google.com/file/d/1JdPyDgwg2ZFZqvo-S_OxqHydzbio8jXv/preview" title="Enguantado estéril con técnica asistida" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
+   </div></article>
+ </div>
+</div>
+
+<!-- ================= TRABAJOS ================= -->
+<div class="vista" id="trabajos">
+ <div class="wrap">
+  <h2>Trabajos</h2>
+  <div class="bloque" style="text-align:center">
+   <div class="foto sobre" style="margin:0 auto;max-width:480px"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1zFHyVZiOafSmcnILD3AG-wlcM-wTzGyq&sz=w1200" alt="Póster promocional del webinar"></div>
+  </div>
+  <article class="bloque"><h3>Webinar: "Sarcopenia: el músculo que el cirujano no ve"</h3>
+   <div class="canva" style="padding-top:56.2500%"><iframe loading="lazy" src="https://www.canva.com/design/DAHeGmIymJA/7rJ2ngRySMzsT3ffFCd1OQ/view?embed" title="Webinar" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+  </article>
+  <article class="bloque"><h3>Póster</h3>
+   <!-- ESPACIO RESERVADO: SUBE AQUÍ TU PÓSTER -->
+   <div class="marco pdf" data-ph="Póster: espacio reservado, se publicará pronto"><iframe loading="lazy" src="[URL_POSTER]" title="Póster"></iframe></div>
+  </article>
+  <article class="bloque"><h3>Caso clínico</h3>
+   <!-- ESPACIO RESERVADO: cuando tengas la imagen del caso clínico, reemplaza [URL_CASO_CLINICO] por el enlace directo de la imagen (haz clic para ampliarla) -->
+   <div class="marco" data-ph="Caso clínico: espacio reservado, se publicará pronto"><img class="ampliable" loading="lazy" src="[URL_CASO_CLINICO]" alt="Caso clínico" title="Haz clic para ampliar"></div>
+  </article>
+ </div>
+</div>
+
+<!-- ================= EXTRACURRICULARES ================= -->
+<div class="vista" id="extracurriculares">
+ <div class="wrap">
+  <h2>Extracurriculares</h2>
+  <article class="tarjeta bloque">
+   <h3>AFIAMUP</h3>
+   <p><strong>Subsecretario académico 2026.</strong></p>
+   <p>AFIAMUP es una asociación estudiantil de la Facultad de Medicina dedicada a fortalecer la formación integral mediante cursos intensivos, tutorías, giras médicas, docencias y otras actividades académicas. Desde la subsecretaría académica, dirigí el desarrollo de tutorías de asignaturas como Neuroanatomía, Inmunología, Biofísica, Química General y Bioquímica, contribuyendo al fortalecimiento de los conocimientos y la preparación académica de los estudiantes.</p>
+   <div class="rejilla">
+    <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1ZefIsT1oXhaqoH8CcLpu2oUmhbLi74m3&sz=w1200" alt="AFIAMUP 1"></div>
+    <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1OK90hsHYixgOObYgXBFvJtMo7aULKw4h&sz=w1200" alt="AFIAMUP 2"></div>
+   </div>
+  </article>
+  <article class="tarjeta bloque">
+   <h3>Jornada Científica Hospiten Paitilla 2026</h3>
+   <p><strong>Participante en el concurso de pósters — Primer lugar en póster de casos clínicos.</strong></p>
+   <p>Junto a mis compañeros Jean Franco Gierhart y Milary Urriola, y bajo la asesoría del Dr. Daniel Pichel, especialista en Cardiología, presentamos el caso clínico «Elevación del ST en un adolescente: más allá del infarto agudo de miocardio» en la 51.ª Jornada Científica de Hospiten Paitilla 2026, donde obtuvimos el primer lugar.</p>
+   <div class="rejilla">
+    <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1duroSXqENH-m-yATv1NQR-kO2cag6KB2&sz=w1200" alt="Jornada Científica Hospiten Paitilla 2026 - 1"></div>
+    <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1nifqyCh4yxGoFRug_1hKRpQ7atIk_fea&sz=w1200" alt="Jornada Científica Hospiten Paitilla 2026 - 2"></div>
+   </div>
+  </article>
+  <article class="tarjeta bloque">
+   <h3>Jornada de recolección de insumos por el terremoto</h3>
+   <p><strong>Realizada a través del Capítulo Jr. del Colegio Médico de Panamá.</strong></p>
+   <p>Ante las afectaciones ocasionadas por el terremoto del 9 de octubre en Panamá, el Capítulo Jr. del Colegio Médico de Panamá organizó un centro de acopio para recolectar insumos médicos, alimentos, medicamentos y otros artículos de primera necesidad. Posteriormente, las donaciones fueron trasladadas a las comunidades afectadas por una delegación estudiantil.</p>
+   <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1KWQo7MH61nCVs78767WfTO_SZIyt2EM6&sz=w1200" alt="Jornada de recolección de insumos por el terremoto"></div>
+  </article>
+  <article class="tarjeta bloque">
+   <h3>Asamblea anual AFIAMUP 2026</h3>
+   <p><strong>Elegido presidente para el periodo 2027–2028.</strong></p>
+   <p>Durante la Asamblea Anual de AFIAMUP 2026, fui elegido presidente de la asociación para el período 2027-2028. Recibo esta designación con mucho entusiasmo y gratitud, y con el compromiso de asumir este nuevo reto, dar continuidad al legado de quienes me precedieron y seguir contribuyendo al crecimiento académico y formativo de los estudiantes de Medicina.</p>
+   <div class="marco"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1n83CHEWyEQDcJf_O0NQesUXYAPzgQlqg&sz=w1200" alt="Asamblea anual AFIAMUP 2026"></div>
+  </article>
+ </div>
+</div>
+</main>
+<footer>
+  <blockquote>«Aprender medicina sin libros es navegar un mar inexplorado, mientras que estudiar libros sin pacientes es no salir jamás a la mar.»<cite>— William Osler</cite></blockquote>
+  <div class="contacto">
+   <a href="https://www.instagram.com/franklinrc18" target="_blank" rel="noopener" title="Instagram de Franklin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>franklinrc18</span></a>
+   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=castellanosfranklinraul@gmail.com" target="_blank" rel="noopener" title="Enviar correo por Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 7l9 7 9-7"/></svg><span>castellanosfranklinraul@gmail.com</span></a>
+  </div>
+ </footer>
+
+<!-- Visor de imagen ampliada (lightbox) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+ <button class="lightbox-cerrar" type="button" aria-label="Cerrar">&times;</button>
+ <img src="" alt="">
+</div>
+
+<script>
+const $$=s=>document.querySelectorAll(s);
+document.documentElement.classList.add('js');
+// Oculta lo que aún tiene placeholder [..] para que no aparezcan errores
+$$('[src^="["]').forEach(e=>{e.removeAttribute('src');e.style.display='none'});
+$$('a[href^="["]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+// Pestañas: una vista a la vez
+const nav=document.querySelector('nav');
+let previa=0;
+function mostrar(){
+ let id=location.hash.slice(1);
+ if(![...$$('.vista')].some(v=>v.id===id))id='inicio';
+ const orden=[...$$('.vista')].map(v=>v.id),actual=orden.indexOf(id);
+ $$('.vista').forEach(v=>{v.classList.toggle('activa',v.id===id);v.classList.toggle('atras',actual<previa)});
+ previa=actual;
+ $$('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const act=nav.querySelector('[aria-current]');
+ nav.scrollLeft=act.offsetLeft-nav.offsetLeft-(nav.clientWidth-act.offsetWidth)/2;
+ requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}));
+}
+addEventListener('hashchange',mostrar);mostrar();
+// Aparición progresiva en cascada en todas las pestañas
+const items=$$('.paso h2,.paso .dos>*,.paso .rejilla>*,.vista:not(#inicio)>.wrap>*');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}}),{rootMargin:'0px 0px -60px 0px'});
+ items.forEach(e=>{e.style.setProperty('--d',Math.min([...e.parentNode.children].indexOf(e),5)*.12+'s');e.classList.add('rev');io.observe(e)});
+}
+// Carga: onda mientras cargan imágenes e iframes; recuadro vacío y limpio si no hay archivo o falla
+$$('.foto,.marco,.canva,.hero').forEach(c=>{
+ const m=c.querySelector('img,iframe');
+ if(!m)return;
+ if(!m.getAttribute('src')){c.classList.add('vacio');return}
+ if(m.tagName==='IMG'&&m.complete){if(!m.naturalWidth)c.classList.add('vacio');return}
+ c.classList.add('cargando');
+ m.addEventListener('load',()=>c.classList.remove('cargando'),{once:true});
+ m.addEventListener('error',()=>{c.classList.remove('cargando');c.classList.add('vacio')},{once:true});
+});
+// Visor lightbox para ampliar imágenes (Caso clínico)
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbBtn=lb.querySelector('.lightbox-cerrar');
+$$('img.ampliable').forEach(img=>{
+ img.addEventListener('click',()=>{
+  if(!img.getAttribute('src'))return;
+  lbImg.src=img.getAttribute('src');
+  lbImg.alt=img.alt||'Imagen ampliada';
+  lb.classList.add('abierto');
+ });
+});
+function cerrarLb(){lb.classList.remove('abierto');lbImg.src='';}
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbBtn)cerrarLb();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('abierto'))cerrarLb();});
+</script>
+</body>
+</html>
